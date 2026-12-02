@@ -1,0 +1,246 @@
+/* Estilos compartidos por los paneles de Administrador, Docente y Secretaría.
+   (Antes eran tres archivos casi iguales: styleAdmin.css, style_docente.css y style_secretaria.css) */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* Reset solo dentro de los paneles (no afecta al login). :where() mantiene especificidad 0 */
+:where(.panel-app) * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.contenedor-panel { display: flex; width: 100%; height: 100vh; overflow: hidden; }
+
+/* ---------- Barra lateral ---------- */
+.barra-lateral {
+  width: 260px; background-color: #fff; border-right: 1px solid #e0e0e0;
+  display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0;
+}
+.logo-barra-lateral { padding: 0 20px 20px 20px; border-bottom: 1px solid #f0f0f0; text-align: center; }
+.imagen-logo-barra-lateral { max-width: 140px; height: auto; }
+.menu-barra-lateral { flex: 1; padding: 20px 10px; }
+.elemento-menu {
+  display: block; padding: 12px 15px; color: #555; text-decoration: none;
+  font-weight: 600; border-radius: 8px; margin-bottom: 5px;
+}
+.elemento-menu.activo, .elemento-menu.router-link-active { background-color: #fcedee; color: #E30613; }
+.pie-barra-lateral { padding: 15px 20px; border-top: 1px solid #f0f0f0; }
+.perfil-usuario { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 15px; }
+.perfil-usuario small { display: block; color: #6b7280; font-size: 11px; font-weight: 400; }
+.panel-acciones-usuario { display: flex; flex-direction: column; gap: 5px; }
+.btn-accion-barra-lateral {
+  width: 100%; padding: 8px 12px; border: none; border-radius: 6px; font-size: 13px;
+  font-weight: 600; cursor: pointer; text-align: left; transition: background 0.2s, color 0.2s;
+}
+.btn-seguridad { background-color: #f3f4f6; color: #4b5563; }
+.btn-seguridad:hover { background-color: #e5e7eb; color: #1f2937; }
+.btn-cerrar-sesion { background-color: #ffeeef; color: #dc2626; }
+.btn-cerrar-sesion:hover { background-color: #fcedee; color: #b91c1c; }
+
+/* ---------- Contenido ---------- */
+.contenido-principal { flex: 1; padding: 30px; overflow-y: auto; }
+
+.encabezado-principal {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 30px; border-bottom: 2px solid #ddd; padding-bottom: 15px;
+}
+.encabezado-principal h2 { color: #E30613; font-size: 26px; }
+
+.encabezado-bienvenida {
+  display: flex; justify-content: space-between; align-items: center;
+  background-color: white; padding: 20px 25px; border-radius: 10px; margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.encabezado-bienvenida h2 { color: #E30613; font-size: 24px; font-weight: 800; }
+
+.boton-administracion {
+  background-color: #E30613; color: white; border: none; padding: 10px 18px;
+  border-radius: 8px; cursor: pointer; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.boton-administracion:hover { background-color: #860000; }
+
+/* ---------- Tablas ---------- */
+.contenedor-tablas { background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.contenedor-tablas h3 { margin-bottom: 15px; color: #444; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+th { background-color: #f8f9fa; color: #555; font-weight: 700; }
+.boton-eliminar { background: none; border: none; cursor: pointer; font-size: 16px; }
+.celda-vacia { text-align: center; padding: 20px; color: #6b7280; }
+.celda-vacia.ok { color: #10b981; font-weight: 600; }
+.bloque-separado { margin-bottom: 30px; }
+
+/* ---------- Modales ---------- */
+.fondo-modal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+  background-color: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; z-index: 9999;
+}
+.tarjeta-modal { background-color: white; padding: 25px; border-radius: 12px; width: 380px; box-shadow: 0 5px 20px rgba(0,0,0,0.25); }
+.tarjeta-modal h3 { margin-bottom: 20px; color: #333; font-weight: bold; }
+.tarjeta-modal.estrecha { width: 340px; }
+.tarjeta-modal-lateral { background-color: white; padding: 25px; border-radius: 12px; width: 350px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.tarjeta-modal-lateral h3 { margin-bottom: 10px; }
+.tarjeta-modal-formulario { background-color: white; padding: 25px; border-radius: 12px; width: 480px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.encabezado-modal { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px; margin-bottom: 15px; }
+.encabezado-modal h3 { color: #2563eb; font-size: 18px; margin: 0; }
+.badge-fecha-solicitud { background-color: #fcedee; color: #E30613; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+
+.campo-entrada { margin-bottom: 15px; }
+.campo-entrada label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+.campo-entrada input, .campo-entrada select, .campo-entrada textarea {
+  width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; outline: none; font-family: inherit;
+}
+.campo-entrada input[readonly] { background-color: #f3f4f6; }
+.texto-ayuda { color: #6b7280; font-size: 11px; margin-top: 4px; display: block; }
+.campo-con-boton { display: flex; gap: 5px; }
+.campo-con-boton input { flex: 1; }
+.lista-temporal { margin-top: 10px; padding-left: 20px; font-size: 13px; color: #555; }
+
+.campo-clave { position: relative; }
+.campo-clave input { padding-right: 40px; }
+.btn-ojo { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 17px; }
+
+.acciones-modal { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.btn-cancelar, .btn-secundario { background-color: #e0e0e0; color: #333; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.btn-cancelar:hover { background-color: #3b3b3b; color: white; }
+.btn-confirmar { background-color: #2563eb; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.btn-confirmar:hover { background-color: #1d4ed8; }
+.btn-confirmar.rojo { background-color: #E30613; }
+.btn-confirmar.rojo:hover { background-color: #860000; }
+
+.acciones-modal-lateral { display: flex; justify-content: space-between; margin-top: 20px; }
+.btn-salir { background-color: #dc2626; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-guardar { background-color: #16a34a; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+/* ---------- Buzón de solicitudes ---------- */
+.tarjeta-modal-buzon {
+  background-color: white; padding: 25px; border-radius: 12px; width: 680px;
+  max-height: 80vh; box-shadow: 0 10px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column;
+}
+.encabezado-modal-buzon { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 12px; margin-bottom: 15px; }
+.encabezado-modal-buzon h3 { color: #2563eb; font-weight: bold; }
+.btn-cerrar-buzon { background-color: #6b7280; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.cuerpo-modal-buzon { overflow-y: auto; flex: 1; }
+.texto-motivo { max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; color: #555; }
+
+.btn-buzon-flotante {
+  background-color: #2563eb; color: white; border: none; padding: 8px 16px;
+  border-radius: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.btn-buzon-flotante:hover { background-color: #1d4ed8; }
+.badge-notificacion { background-color: #ef4444; color: white; font-size: 11px; padding: 2px 7px; border-radius: 50%; font-weight: 800; }
+
+.btn-accion-solicitud { border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; }
+.btn-aceptar { background-color: #10b981; color: white; }
+.btn-aceptar:hover { background-color: #059669; }
+.btn-denegar { background-color: #ef4444; color: white; }
+.btn-denegar:hover { background-color: #dc2626; }
+.fila-botones { display: flex; gap: 5px; }
+
+.badge-estado-sol { padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 12px; display: inline-block; }
+.badge-pendiente { background-color: #f3f4f6; color: #4b5563; }
+.badge-aceptada { background-color: #d1fae5; color: #065f46; }
+.badge-denegada { background-color: #fee2e2; color: #991b1b; }
+
+/* ---------- Secretaría ---------- */
+.fila-superior {
+  display: flex; justify-content: space-between; align-items: center;
+  background-color: white; padding: 15px 25px; border-radius: 10px; margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.cuadro-leyenda { display: flex; gap: 20px; font-size: 14px; }
+.carrusel-meses { display: flex; align-items: center; gap: 10px; }
+.carrusel-meses label { font-weight: 600; font-size: 14px; color: #555; }
+.campo-fecha {
+  padding: 8px 12px; border: 1px solid #ccc; border-radius: 20px; font-family: inherit;
+  font-weight: 600; color: #333; outline: none; background-color: #fdfdfd; cursor: pointer;
+}
+.campo-fecha:focus { border-color: #E30613; }
+
+.barra-filtros { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.barra-filtros input { padding: 10px 15px; border: 1px solid #ccc; border-radius: 8px; width: 300px; outline: none; }
+.filtros-botones { display: flex; align-items: center; gap: 10px; }
+.btn-filtro { background-color: #e0e0e0; color: #444; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+.btn-filtro.activo { background-color: #2563eb; color: white; }
+.btn-editar { background-color: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+
+.etiqueta-estado { padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; display: inline-block; }
+.etiqueta-pendiente { background-color: #f3f4f6; color: #6b7280; }
+.etiqueta-asistio { background-color: #d1fae5; color: #065f46; }
+.etiqueta-falta { background-color: #fee2e2; color: #991b1b; }
+.etiqueta-justificado { background-color: #fef3c7; color: #92400e; }
+
+/* ---------- Docente: calendario ---------- */
+.acciones-encabezado { display: flex; gap: 10px; align-items: center; }
+.btn-permiso-anticipado {
+  background-color: #10b981; color: white; border: none; padding: 8px 16px;
+  border-radius: 20px; font-weight: 700; cursor: pointer; transition: background 0.2s;
+}
+.btn-permiso-anticipado:hover { background-color: #059669; }
+.subtitulo { color: #666; font-size: 13px; }
+
+.barra-superior-leyenda { margin-bottom: 15px; }
+.barra-superior-leyenda .cuadro-leyenda { background: white; padding: 10px 20px; border-radius: 8px; width: fit-content; }
+.item-leyenda { display: flex; align-items: center; gap: 5px; }
+
+.tarjeta-calendario { background-color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.cabecera-calendario { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cabecera-calendario h3 { color: #333; font-size: 20px; font-weight: 700; }
+.btn-mes-nav { background-color: #fff; border: 1px solid #ccc; padding: 8px 15px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-mes-nav:hover { background-color: #f3f4f6; }
+.dias-semana {
+  display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+  font-weight: 700; color: #6b7280; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid #f3f4f6;
+}
+.dias-cuadricula { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.dia-celda {
+  min-height: 90px; background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.dia-celda.vacia { background-color: transparent; border: none; }
+.numero-dia { font-weight: 700; font-size: 14px; color: #374151; }
+.icono-estado { font-size: 18px; align-self: flex-end; }
+.dia-celda.estado-asistio { background-color: #d1fae5; border-color: #6ee7b7; }
+.dia-celda.estado-falta { background-color: #fee2e2; border-color: #fca5a5; }
+.dia-celda.estado-justificado { background-color: #fef3c7; border-color: #fcd34d; }
+.btn-solicitar-justificacion {
+  background-color: #fff; border: 1px solid #ef4444; color: #dc2626; padding: 3px 5px;
+  border-radius: 4px; font-size: 10px; font-weight: 700; cursor: pointer; text-align: center;
+}
+.btn-solicitar-justificacion:hover { background-color: #ef4444; color: white; }
+
+/* ---------- Secretaría: toma de asistencia ---------- */
+.col-check { width: 80px; text-align: center; }
+.col-check input { width: 18px; height: 18px; cursor: pointer; }
+.fila-ausente { background-color: #fff5f5; }
+.justificacion { display: flex; align-items: center; gap: 10px; }
+.justificacion label { display: flex; align-items: center; gap: 5px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.justificacion label.inactivo { color: #9ca3af; cursor: not-allowed; }
+.input-motivo { flex: 1; min-width: 180px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-family: inherit; }
+.input-motivo:disabled { background-color: #f3f4f6; cursor: not-allowed; }
+.barra-guardado {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  margin-top: 20px; background-color: white; padding: 15px 20px; border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.resumen-asistencia { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+.aviso { font-size: 13px; color: #b45309; margin-top: 6px; }
+.btn-cancelar:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-guardar-asistencia { background-color: #16a34a; color: white; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.btn-guardar-asistencia:hover { background-color: #15803d; }
+
+/* ---------- Fines de semana y feriados ---------- */
+.dia-celda.no-laborable { background-color: #f3f4f6; border-color: #e5e7eb; }
+.dia-celda.no-laborable .numero-dia { color: #9ca3af; }
+.dia-celda.feriado { background-color: #ede9fe; border-color: #c4b5fd; }
+.dia-celda.feriado .numero-dia { color: #6d28d9; }
+.nombre-feriado { font-size: 10px; font-weight: 700; color: #6d28d9; line-height: 1.15; }
+.barra-superior-leyenda .aviso { margin-top: 8px; }
+.aviso.sin-pegar { margin: 0 0 15px 0; }
+.aviso-no-laborable {
+  background-color: white; padding: 40px 25px; border-radius: 10px; text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05); color: #555;
+}
+.aviso-no-laborable h3 { color: #6d28d9; margin-bottom: 10px; }
